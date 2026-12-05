@@ -1,9 +1,79 @@
 [gd_scene format=3 uid="uid://cowwgtp51ic03"]
 
+[ext_resource type="Script" uid="uid://cc8kciejsoto4" path="res://car.gd" id="1_k61xc"]
+[ext_resource type="Texture2D" uid="uid://chia3mmqk3vd7" path="res://car_drive.png" id="1_uoj53"]
+[ext_resource type="Texture2D" uid="uid://dgo8he0kclkcv" path="res://car_idle.png" id="2_k61xc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06lh1"]
+atlas = ExtResource("1_uoj53")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td361"]
+atlas = ExtResource("1_uoj53")
+region = Rect2(192, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72krn"]
+atlas = ExtResource("1_uoj53")
+region = Rect2(384, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0hk8"]
+atlas = ExtResource("1_uoj53")
+region = Rect2(576, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjudg"]
+atlas = ExtResource("2_k61xc")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpol0"]
+atlas = ExtResource("2_k61xc")
+region = Rect2(192, 0, 192, 88)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mqwlg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06lh1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td361")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72krn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0hk8")
+}],
+"loop": 1,
+"name": &"drive",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjudg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpol0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uoj53"]
+size = Vector2(192, 88)
+
 [node name="Node2D" type="Node2D" unique_id=1348777070]
+script = ExtResource("1_k61xc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1460509625]
+position = Vector2(100, 100)
+sprite_frames = SubResource("SpriteFrames_mqwlg")
+animation = &"drive"
+frame_progress = 0.9189045
 
 [node name="Area2D" type="Area2D" parent="." unique_id=553314843]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1914196008]
+visible = false
+position = Vector2(100, 100)
+shape = SubResource("RectangleShape2D_uoj53")
