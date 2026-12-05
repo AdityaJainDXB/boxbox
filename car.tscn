@@ -70,11 +70,10 @@ position = Vector2(100, 100)
 sprite_frames = SubResource("SpriteFrames_mqwlg")
 animation = &"drive"
 autoplay = "idle"
-frame_progress = 0.513879
+frame_progress = 0.97180045
 
 [node name="Area2D" type="Area2D" parent="." unique_id=553314843]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1914196008]
-visible = false
 position = Vector2(100, 100)
 shape = SubResource("RectangleShape2D_uoj53")
