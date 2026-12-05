@@ -69,7 +69,8 @@ script = ExtResource("1_k61xc")
 position = Vector2(100, 100)
 sprite_frames = SubResource("SpriteFrames_mqwlg")
 animation = &"drive"
-frame_progress = 0.9189045
+autoplay = "idle"
+frame_progress = 0.513879
 
 [node name="Area2D" type="Area2D" parent="." unique_id=553314843]
 
